@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tet Nguyen Dan Celebration</title>
+    <style>
+        body {
+            background-color: #1c1c1c;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .column {
+            flex-basis: 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: #292929;
+            border-radius: 5px;
+        }
+        video {
+            width: 100%;
+            height: auto;
+        }
+        .timer {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tet Nguyen Dan Celebration</h1>
+    </header>
+
+    <div class="timer" id="countdown-timer"></div>
+
+    <div class="container">
+        <div class="column">
+            <h2>Music Player</h2>
+            <audio controls>
+                <source src="your-music-file.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        <div class="column">
+            <h2>Gallery</h2>
+            <img src="image1.jpg" alt="Gallery Image" style="width:100%">
+            <img src="image2.jpg" alt="Gallery Image" style="width:100%">
+        </div>
+        <div class="column">
+            <h2>Video</h2>
+            <video controls>
+                <source src="your-video-file.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        const endDate = new Date("2026-02-22T00:00:00Z").getTime();
+        const timerElement = document.getElementById("countdown-timer");
+
+        const countdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = endDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timerElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                timerElement.innerHTML = "EXPIRED";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
